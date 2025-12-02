@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishPhry - Cybersecurity Awareness Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="page">
+        <div class="login-container">
+            <div class="logo-section">
+                <h1 class="game-title">🎮 PhishPhry</h1>
+                <p class="game-subtitle">Catch the Cybercriminals, Learn to Stay Safe</p>
+            </div>
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" required placeholder="Enter your agent name">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required placeholder="Enter your password">
+                </div>
+                <button type="submit" class="btn btn-primary">Enter the Hackerverse</button>
+                <p class="login-hint">New agent? Use any username and password to begin</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Avatar Selection Page -->
+    <div id="avatarPage" class="page hidden">
+        <div class="avatar-container">
+            <h2>Choose Your Secret Agent Avatar</h2>
+            <p class="subtitle">Pick an avatar to begin your mission in The Hackerverse</p>
+            
+            <div class="avatars-grid">
+                <div class="avatar-card" data-avatar="hacker">
+                    <div class="avatar-icon">🧑‍💻</div>
+                    <h3>The Hacker</h3>
+                    <p>Tech-savvy and cunning</p>
+                    <button class="btn btn-select" onclick="selectAvatar('hacker')">Select</button>
+                </div>
+                <div class="avatar-card" data-avatar="detective">
+                    <div class="avatar-icon">🕵️</div>
+                    <h3>The Detective</h3>
+                    <p>Sharp and observant</p>
+                    <button class="btn btn-select" onclick="selectAvatar('detective')">Select</button>
+                </div>
+                <div class="avatar-card" data-avatar="agent">
+                    <div class="avatar-icon">🕵️‍♂️</div>
+                    <h3>The Agent</h3>
+                    <p>Brave and determined</p>
+                    <button class="btn btn-select" onclick="selectAvatar('agent')">Select</button>
+                </div>
+                <div class="avatar-card" data-avatar="engineer">
+                    <div class="avatar-icon">👨‍🔬</div>
+                    <h3>The Engineer</h3>
+                    <p>Analytical and precise</p>
+                    <button class="btn btn-select" onclick="selectAvatar('engineer')">Select</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Game Page -->
+    <div id="gamePage" class="page hidden">
+        <div class="game-header">
+            <div class="header-left">
+                <h1>PhishPhry Mission Control</h1>
+                <p>Agent: <span id="agentName"></span></p>
+            </div>
+            <div class="header-right">
+                <div class="agent-display">
+                    <div class="agent-avatar-display">
+                        <span id="avatarDisplay"></span>
+                        <p id="avatarLevel">Level 1</p>
+                    </div>
+                    <div class="reputation-bar">
+                        <label>Agent Reputation:</label>
+                        <div class="bar">
+                            <div id="reputationFill" class="fill"></div>
+                        </div>
+                        <p id="reputationScore">0/100</p>
+                    </div>
+                </div>
+            </div>
+            <button class="btn btn-logout" onclick="logout()">Logout</button>
+        </div>
+
+        <div class="game-content">
+            <!-- Levels Section -->
+            <div id="levelsSection" class="levels-container">
+                <h2>Available Missions</h2>
+                <div class="levels-grid" id="levelsGrid">
+                    <!-- Levels will be dynamically generated -->
+                </div>
+            </div>
+
+            <!-- Level Details Section -->
+            <div id="levelDetailsSection" class="level-details hidden">
+                <button class="btn btn-back" onclick="backToLevels()">← Back to Missions</button>
+                <div class="level-content">
+                    <h2 id="levelTitle"></h2>
+                    <p id="levelDescription"></p>
+                    
+                    <div class="quiz-section">
+                        <div id="quizContainer"></div>
+                        <button id="submitBtn" class="btn btn-primary" onclick="submitQuiz()">Submit Answer</button>
+                    </div>
+
+                    <div id="resultSection" class="result-section hidden">
+                        <div id="resultContent"></div>
+                        <button class="btn btn-primary" onclick="nextLevel()">Next Mission</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Completion Page -->
+    <div id="completionPage" class="page hidden">
+        <div class="completion-container">
+            <div class="celebration">
+                <h1 class="celebration-title">🎉 MISSION ACCOMPLISHED! 🎉</h1>
+                <p class="celebration-subtitle">You've Successfully Infiltrated The Hackerverse!</p>
+            </div>
+
+            <div class="final-stats">
+                <div class="stat-card">
+                    <h3>Final Score</h3>
+                    <p id="finalScore" class="score">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Final Avatar Level</h3>
+                    <p id="finalLevel" class="level">1</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Agent Reputation</h3>
+                    <p id="finalReputation" class="reputation">0%</p>
+                </div>
+            </div>
+
+            <div class="achievements">
+                <h2>Achievements Unlocked</h2>
+                <div id="achievementsList" class="achievements-list">
+                    <!-- Achievements will be populated -->
+                </div>
+            </div>
+
+            <div class="final-message">
+                <p id="congratsMessage"></p>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="playAgain()">Play Again</button>
+                <button class="btn btn-secondary" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

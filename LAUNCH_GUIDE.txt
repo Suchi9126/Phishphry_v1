@@ -1,0 +1,161 @@
+# PhishPhry Setup & Launch Guide
+
+## Quick Start
+
+### Method 1: Direct Browser (Easiest)
+1. Open the project folder: `C:\Users\Suchi\Desktop\Phishphry_v1`
+2. Right-click on `index.html`
+3. Select "Open with" → Your web browser
+4. The game will load immediately!
+
+### Method 2: Using Python (Recommended)
+```bash
+# Navigate to project folder
+cd C:\Users\Suchi\Desktop\Phishphry_v1
+
+# Start local server (Python 3)
+python -m http.server 8000
+
+# Open browser and visit:
+# http://localhost:8000
+```
+
+### Method 3: Using Node.js
+```bash
+# Install http-server globally (one-time)
+npm install -g http-server
+
+# Navigate to project folder
+cd C:\Users\Suchi\Desktop\Phishphry_v1
+
+# Start server
+http-server
+
+# Open browser and visit:
+# http://localhost:8080
+```
+
+## Game Flow
+
+```
+Login Page
+    ↓
+Avatar Selection (Choose your agent)
+    ↓
+Main Game - Mission Selection
+    ├─ Mission 1: Email Basics
+    ├─ Mission 2: Password Security
+    ├─ Mission 3: Social Engineering
+    ├─ Mission 4: Malware Detection
+    ├─ Mission 5: Two-Factor Authentication
+    └─ Mission 6: Phishing Simulation
+    ↓
+Completion Page (View final score & achievements)
+```
+
+## What to Expect
+
+### Login Screen
+- Enter any username and password (no validation needed)
+- Click "Enter the Hackerverse"
+
+### Avatar Selection
+- 4 unique agent avatars to choose from
+- Each has unique personality and emoji representation
+- Click "Select" to confirm your choice
+
+### Game Page
+- See your agent name and avatar in the header
+- Reputation bar shows your progress
+- Mission grid displays available missions
+- Completed missions show a checkmark
+- Locked missions are disabled until previous one is complete
+
+### Mission Screen
+- Read the mission story and context
+- Answer a cybersecurity quiz question
+- Get immediate feedback
+- Earn points and reputation
+- Level up your avatar every 2 missions
+
+### Completion Screen
+- Final score display
+- Avatar level achieved
+- Reputation percentage
+- Achievements unlocked
+- Personalized success message
+- Play again or logout
+
+## Features Implemented ✓
+
+✓ Login system
+✓ Avatar selection (4 avatars)
+✓ 6 progressive missions
+✓ Quiz questions on cybersecurity topics
+✓ Scoring system
+✓ Avatar upgrade system (level progression)
+✓ Reputation tracking
+✓ Completion celebration screen
+✓ Achievements system
+✓ Responsive design (mobile, tablet, desktop)
+✓ No external dependencies (vanilla JS)
+
+## Files Overview
+
+- **index.html** - Main game structure and layout
+- **style.css** - Beautiful styling with animations and themes
+- **script.js** - Complete game logic and mechanics
+- **README.md** - Comprehensive documentation
+- **LAUNCH_GUIDE.txt** - This file
+
+## Test Accounts
+
+You can use any username/password combination:
+- Username: `player1` | Password: `any`
+- Username: `agent007` | Password: `secret`
+- Username: `hackmaster` | Password: `123456`
+
+## Troubleshooting
+
+### Game won't load?
+- Ensure all files are in the same directory
+- Try opening with a different browser
+- Check that JavaScript is enabled in your browser
+
+### Buttons not working?
+- Refresh the page (Ctrl+R or Cmd+R)
+- Clear browser cache
+- Try a different browser
+
+### Design looks off?
+- The game is designed to work on all screen sizes
+- Try zooming in/out (Ctrl+Plus/Minus)
+- Maximize your browser window
+
+## Tips for Playing
+
+1. **Read Carefully** - Details matter in cybersecurity!
+2. **Think Before Answering** - Each question teaches a real security principle
+3. **Build Your Reputation** - Try to get 100% reputation for achievements
+4. **Complete All Missions** - Each builds on the previous knowledge
+5. **Learn from Mistakes** - Wrong answers still teach you valuable lessons
+
+## Educational Value
+
+This game teaches real cybersecurity awareness including:
+- How to spot phishing emails
+- Best practices for password creation
+- Social engineering tactics and defenses
+- Malware warning signs
+- Benefits of two-factor authentication
+- Real-world security simulation
+
+## Enjoy Your Mission!
+
+You're now ready to enter The Hackerverse and become a cybersecurity expert!
+
+Happy gaming! 🎮🔐
+
+---
+
+For more information, see README.md
