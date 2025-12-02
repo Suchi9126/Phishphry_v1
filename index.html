@@ -35,29 +35,40 @@
             <h2>Choose Your Secret Agent Avatar</h2>
             <p class="subtitle">Pick an avatar to begin your mission in The Hackerverse</p>
             
+            <!-- Animated Avatar Display -->
+            <div class="animated-avatar-container">
+                <div id="animatedAvatarDisplay" class="walking-avatar-row">
+                    <!-- Walking avatars will be displayed here -->
+                </div>
+            </div>
+            
             <div class="avatars-grid">
                 <div class="avatar-card" data-avatar="hacker">
                     <div class="avatar-icon">🧑‍💻</div>
                     <h3>The Hacker</h3>
                     <p>Tech-savvy and cunning</p>
+                    <p class="avatar-description">Speed: ⚡⚡⚡ | Skill: ⚡⚡⚡⚡</p>
                     <button class="btn btn-select" onclick="selectAvatar('hacker')">Select</button>
                 </div>
                 <div class="avatar-card" data-avatar="detective">
                     <div class="avatar-icon">🕵️</div>
                     <h3>The Detective</h3>
                     <p>Sharp and observant</p>
+                    <p class="avatar-description">Speed: ⚡⚡ | Skill: ⚡⚡⚡⚡⚡</p>
                     <button class="btn btn-select" onclick="selectAvatar('detective')">Select</button>
                 </div>
                 <div class="avatar-card" data-avatar="agent">
                     <div class="avatar-icon">🕵️‍♂️</div>
                     <h3>The Agent</h3>
                     <p>Brave and determined</p>
+                    <p class="avatar-description">Speed: ⚡⚡⚡⚡ | Skill: ⚡⚡⚡</p>
                     <button class="btn btn-select" onclick="selectAvatar('agent')">Select</button>
                 </div>
                 <div class="avatar-card" data-avatar="engineer">
                     <div class="avatar-icon">👨‍🔬</div>
                     <h3>The Engineer</h3>
                     <p>Analytical and precise</p>
+                    <p class="avatar-description">Speed: ⚡⚡ | Skill: ⚡⚡⚡⚡</p>
                     <button class="btn btn-select" onclick="selectAvatar('engineer')">Select</button>
                 </div>
             </div>
@@ -74,6 +85,7 @@
             <div class="header-right">
                 <div class="agent-display">
                     <div class="agent-avatar-display">
+                        <div id="avatarAnimated" class="avatar-animated-icon"></div>
                         <span id="avatarDisplay"></span>
                         <p id="avatarLevel">Level 1</p>
                     </div>
@@ -124,6 +136,9 @@
         <div class="completion-container">
             <div class="celebration">
                 <h1 class="celebration-title">🎉 MISSION ACCOMPLISHED! 🎉</h1>
+                <div class="celebration-avatar">
+                    <div id="completionAvatar" class="avatar-celebrate"></div>
+                </div>
                 <p class="celebration-subtitle">You've Successfully Infiltrated The Hackerverse!</p>
             </div>
 

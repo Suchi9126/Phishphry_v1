@@ -241,6 +241,8 @@ body {
     text-align: center;
     transition: all 0.3s ease;
     cursor: pointer;
+    position: relative;
+    overflow: hidden;
 }
 
 .avatar-card:hover {
@@ -249,10 +251,29 @@ body {
     border-color: var(--secondary-color);
 }
 
+.avatar-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.avatar-card:hover::before {
+    left: 100%;
+}
+
 .avatar-icon {
     font-size: 4em;
     margin-bottom: 15px;
     animation: bounce 2s ease-in-out infinite;
+}
+
+.avatar-card:hover .avatar-icon {
+    animation: bounce 0.6s ease-in-out infinite;
 }
 
 .avatar-card h3 {
@@ -266,12 +287,254 @@ body {
     margin-bottom: 15px;
 }
 
+.avatar-description {
+    font-size: 0.85em !important;
+    color: var(--primary-color) !important;
+    margin: 10px 0 !important;
+    font-weight: 600;
+}
+
 @keyframes bounce {
     0%, 100% {
         transform: translateY(0);
     }
     50% {
         transform: translateY(-10px);
+    }
+}
+
+/* Avatar Walking Animations */
+@keyframes walk-left {
+    0% {
+        transform: translateX(100vw) scaleX(1);
+    }
+    100% {
+        transform: translateX(-100vw) scaleX(1);
+    }
+}
+
+@keyframes walk-right {
+    0% {
+        transform: translateX(-100vw) scaleX(-1);
+    }
+    100% {
+        transform: translateX(100vw) scaleX(-1);
+    }
+}
+
+@keyframes leg-swing {
+    0%, 100% {
+        transform: rotateZ(0deg);
+    }
+    25% {
+        transform: rotateZ(20deg);
+    }
+    75% {
+        transform: rotateZ(-20deg);
+    }
+}
+
+@keyframes arm-swing {
+    0%, 100% {
+        transform: rotateZ(0deg);
+    }
+    50% {
+        transform: rotateZ(-25deg);
+    }
+}
+
+@keyframes head-bob {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes running-faster {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-15px) scale(1.05);
+    }
+}
+
+/* Subway Surfers style animation - continuous running */
+@keyframes subway-run-left {
+    0% {
+        transform: translateX(100vw) scaleX(1);
+    }
+    100% {
+        transform: translateX(-100vw) scaleX(1);
+    }
+}
+
+@keyframes subway-run-right {
+    0% {
+        transform: translateX(-100vw) scaleX(-1);
+    }
+    100% {
+        transform: translateX(100vw) scaleX(-1);
+    }
+}
+
+@keyframes jump {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-50px);
+    }
+}
+
+@keyframes spin-celebrate {
+    0%, 100% {
+        transform: rotateZ(0deg);
+    }
+    25% {
+        transform: rotateZ(15deg);
+    }
+    75% {
+        transform: rotateZ(-15deg);
+    }
+}
+
+/* Avatar character styles */
+.avatar-character {
+    display: inline-block;
+    font-size: 5em;
+    animation: running-faster 0.6s ease-in-out infinite;
+}
+
+.animated-avatar-container {
+    position: relative;
+    width: 100%;
+    height: 150px;
+    overflow: hidden;
+    background: linear-gradient(180deg, rgba(0, 212, 255, 0.05) 0%, transparent 100%);
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(0, 212, 255, 0.2);
+}
+
+.walking-avatar {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-50%);
+    font-size: 6em;
+    animation: walk-left 8s linear infinite;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.walking-avatar.reverse {
+    animation: walk-right 8s linear infinite;
+}
+
+.walking-avatar .emoji {
+    animation: head-bob 0.6s ease-in-out infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.walking-avatar-row {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    height: 120px;
+    margin-bottom: 10px;
+    position: relative;
+}
+
+.walking-character {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.character-body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.character-head {
+    font-size: 3em;
+    animation: head-bob 0.5s ease-in-out infinite;
+}
+
+.character-body-part {
+    width: 30px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-radius: 8px;
+}
+
+.character-legs {
+    display: flex;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.character-leg {
+    width: 8px;
+    height: 30px;
+    background: var(--primary-color);
+    border-radius: 4px;
+    transform-origin: top center;
+    animation: leg-swing 0.5s ease-in-out infinite;
+}
+
+.character-leg.right {
+    animation: leg-swing 0.5s ease-in-out infinite reverse;
+}
+
+.character-label {
+    font-size: 0.8em;
+    color: var(--primary-color);
+    font-weight: bold;
+    margin-top: 5px;
+    white-space: nowrap;
+}
+
+/* Responsive walking avatars */
+@media (max-width: 1024px) {
+    .walking-avatar {
+        font-size: 4em;
+    }
+    
+    .character-head {
+        font-size: 2.5em;
+    }
+    
+    .character-label {
+        font-size: 0.7em;
+    }
+}
+
+@media (max-width: 768px) {
+    .animated-avatar-container {
+        height: 120px;
+    }
+    
+    .walking-avatar {
+        font-size: 3em;
+    }
+    
+    .character-head {
+        font-size: 2em;
+    }
+    
+    .character-label {
+        font-size: 0.65em;
     }
 }
 
@@ -312,6 +575,13 @@ body {
 
 .agent-avatar-display {
     text-align: center;
+}
+
+.avatar-animated-icon {
+    font-size: 3.5em;
+    display: inline-block;
+    animation: running-faster 0.6s ease-in-out infinite;
+    margin-bottom: 5px;
 }
 
 .agent-avatar-display span {
@@ -619,6 +889,19 @@ body {
 .celebration {
     text-align: center;
     margin-bottom: 40px;
+}
+
+.celebration-avatar {
+    font-size: 6em;
+    margin: 20px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 120px;
+}
+
+.avatar-celebrate {
+    animation: jump 0.8s ease-in-out infinite, spin-celebrate 3s linear infinite;
 }
 
 .celebration-title {

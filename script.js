@@ -12,11 +12,40 @@ const gameState = {
 
 // Avatar Data
 const avatars = {
-    hacker: { icon: '🧑‍💻', name: 'The Hacker', desc: 'Tech-savvy and cunning' },
-    detective: { icon: '🕵️', name: 'The Detective', desc: 'Sharp and observant' },
-    agent: { icon: '🕵️‍♂️', name: 'The Agent', desc: 'Brave and determined' },
-    engineer: { icon: '👨‍🔯', name: 'The Engineer', desc: 'Analytical and precise' }
+    hacker: { icon: '🧑‍💻', name: 'The Hacker', desc: 'Tech-savvy and cunning', stats: 'Speed: ⚡⚡⚡ | Skill: ⚡⚡⚡⚡' },
+    detective: { icon: '🕵️', name: 'The Detective', desc: 'Sharp and observant', stats: 'Speed: ⚡⚡ | Skill: ⚡⚡⚡⚡⚡' },
+    agent: { icon: '🕵️‍♂️', name: 'The Agent', desc: 'Brave and determined', stats: 'Speed: ⚡⚡⚡⚡ | Skill: ⚡⚡⚡' },
+    engineer: { icon: '👨‍🔬', name: 'The Engineer', desc: 'Analytical and precise', stats: 'Speed: ⚡⚡ | Skill: ⚡⚡⚡⚡' }
 };
+
+// Display Animated Walking Avatars
+function displayAnimatedAvatars() {
+    const container = document.getElementById('animatedAvatarDisplay');
+    if (!container) return;
+    
+    container.innerHTML = '';
+    const avatarKeys = Object.keys(avatars);
+    
+    avatarKeys.forEach((key, index) => {
+        const avatar = avatars[key];
+        const walkingChar = document.createElement('div');
+        walkingChar.className = `walking-character character-${index}`;
+        
+        // Alternate direction for visual interest
+        const isReverse = index % 2 === 1;
+        const animationDelay = index * 0.5;
+        
+        walkingChar.innerHTML = `
+            <div class="character-head">${avatar.icon}</div>
+            <div class="character-label">${avatar.name}</div>
+        `;
+        
+        walkingChar.style.animation = `${isReverse ? 'walk-right' : 'walk-left'} ${8 + index}s linear infinite`;
+        walkingChar.style.animationDelay = `${animationDelay}s`;
+        
+        container.appendChild(walkingChar);
+    });
+}
 
 // Game Levels with Quiz Questions
 const levels = [
@@ -155,6 +184,11 @@ function showPage(pageId) {
         page.classList.add('hidden');
     });
     document.getElementById(pageId).classList.remove('hidden');
+    
+    // Display animated avatars when avatar page is shown
+    if (pageId === 'avatarPage') {
+        displayAnimatedAvatars();
+    }
 }
 
 // Initialize Game
@@ -167,6 +201,7 @@ function initializeGame() {
 function updateGameDisplay() {
     document.getElementById('agentName').textContent = gameState.currentUser;
     document.getElementById('avatarDisplay').textContent = avatars[gameState.currentAvatar].icon;
+    document.getElementById('avatarAnimated').textContent = avatars[gameState.currentAvatar].icon;
     document.getElementById('avatarLevel').textContent = `Level ${gameState.avatarLevel}`;
     
     const reputationPercentage = Math.min(gameState.reputation, 100);
@@ -371,6 +406,9 @@ function showCompletionPage() {
     const finalScore = gameState.score;
     const finalLevel = gameState.avatarLevel;
     const finalReputation = Math.min(gameState.reputation, 100);
+    
+    // Display avatar celebrating
+    document.getElementById('completionAvatar').textContent = avatars[gameState.currentAvatar].icon;
     
     // Display stats
     document.getElementById('finalScore').textContent = finalScore;
